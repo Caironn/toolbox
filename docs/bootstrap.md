@@ -41,3 +41,16 @@ Replace `github-copilot` with another supported `--agent` value if appropriate. 
 - Add dotfile management or environment profiles only when you have specific files or distinct setups to support.
 
 The bootstrap process is safe to rerun: `mise install` reconciles the declared tool version in mise's managed tool directory; it does not apply dotfiles or change shell configuration.
+
+## Optional: Streamlit agent skill
+
+This toolbox does not install Streamlit as a base tool. If you build a Streamlit app, use that app's isolated Python environment and run:
+
+```sh
+python -m pip install --upgrade streamlit
+streamlit skills
+```
+
+The CLI installs the `developing-with-streamlit` skill bundled with the installed Streamlit release. Verified here with Streamlit `1.68.0`; its source is [the matching version in Streamlit's repository](https://github.com/streamlit/streamlit/tree/1.68.0/lib/streamlit/.agents/skills/developing-with-streamlit). Project mode creates symlinks under `.agents/skills/` and `.claude/skills/` to the active Python environment so the guidance stays version-matched. These links are machine-specific and should not be committed or copied into this toolbox.
+
+On Windows, project mode requires symlink support (for example, Developer Mode). Without it, `streamlit skills` warns and falls back to installing a user-global meta-skill. Review that behavior before accepting the fallback if you only want a project-local install.
